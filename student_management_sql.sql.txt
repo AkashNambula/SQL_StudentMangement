@@ -1,0 +1,78 @@
+-- =========================================
+-- Student Management System (SQL Practice)
+-- =========================================
+
+-- 1. Create Database
+CREATE DATABASE student_management;
+USE student_management;
+
+-- 2. Create Students Table
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(30),
+    email VARCHAR(50) UNIQUE,
+    marks INT,
+    admission_date DATE
+);
+
+-- 3. Insert Records
+INSERT INTO students VALUES
+(101, 'Akash', 'CSE', 'akash@gmail.com', 85, '2023-07-10'),
+(102, 'Rahul', 'ECE', 'rahul@gmail.com', 78, '2023-07-12'),
+(103, 'Sneha', 'IT', 'sneha@gmail.com', 92, '2023-07-15');
+
+-- 4. Retrieve Data
+SELECT * FROM students;
+
+-- 5. Filter Records
+SELECT name, marks FROM students WHERE marks > 80;
+
+-- 6. Update Records
+UPDATE students
+SET marks = 90
+WHERE student_id = 101;
+
+-- 7. Delete Record
+DELETE FROM students
+WHERE student_id = 102;
+
+-- 8. Aggregate Functions
+SELECT COUNT(*) AS total_students FROM students;
+SELECT AVG(marks) AS average_marks FROM students;
+SELECT MAX(marks) AS highest_marks FROM students;
+
+-- 9. Order By
+SELECT * FROM students ORDER BY marks DESC;
+
+-- 10. Create Courses Table
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(50),
+    student_id INT,
+    FOREIGN KEY (student_id) REFERENCES students(student_id)
+);
+
+-- 11. Insert into Courses
+INSERT INTO courses VALUES
+(1, 'Java', 101),
+(2, 'SQL', 103);
+
+-- 12. Join Query
+SELECT s.name, c.course_name
+FROM students s
+JOIN courses c
+ON s.student_id = c.student_id;
+
+-- 13. View Creation
+CREATE VIEW high_scorers AS
+SELECT name, department, marks
+FROM students
+WHERE marks >= 85;
+
+SELECT * FROM high_scorers;
+
+-- 14. Index Creation
+CREATE INDEX idx_marks ON students(marks);
+
+-- End of SQL Practice File
